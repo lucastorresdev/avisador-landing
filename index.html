@@ -6,14 +6,30 @@
 <title>Avisador de pagos · Turing Tech</title>
 <meta name="description" content="Un parlante para el mostrador que te confirma en voz alta cada transferencia que entra a tu Mercado Pago. Verificás vos, sin depender del comprobante del cliente.">
 <meta name="theme-color" content="#161616">
+<link rel="canonical" href="https://lucastorresdev.github.io/avisador-landing/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Turing Tech">
+<meta property="og:url" content="https://lucastorresdev.github.io/avisador-landing/">
+<meta property="og:title" content="Avisador de pagos · Turing Tech">
+<meta property="og:description" content="Un parlante para el mostrador que dice en voz alta cada transferencia que entra a tu Mercado Pago.">
+<meta property="og:image" content="https://lucastorresdev.github.io/avisador-landing/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avisador de pagos de Turing Tech: Cobrá tranquilo. Si entró, suena.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Avisador de pagos · Turing Tech">
+<meta name="twitter:description" content="Un parlante para el mostrador que dice en voz alta cada transferencia que entra a tu Mercado Pago.">
+<meta name="twitter:image" content="https://lucastorresdev.github.io/avisador-landing/assets/og.png">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800;900&family=Special+Elite&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&family=Special+Elite&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
 <style>
 /* Paleta y letras sacadas de las piezas de Turing Tech:
-   amarillo #FFCC1B del logo, negro texturado, Gotham (acá Montserrat), máquina de escribir
-   (Veteran Typewriter → Special Elite) y Source Code. */
+   amarillo #FFCC1B del logo, negro texturado, títulos en Bricolage Grotesque (en lugar de Gotham),
+   texto corrido en Instrument Sans, máquina de escribir (Veteran Typewriter → Special Elite) y
+   Source Code. */
 :root {
   --negro: #151515;
   --carbon: #1e1e1d;
@@ -26,7 +42,8 @@
   --papel-tinta: #2b2925;
   --ancho: 1160px;
   --lado: clamp(16px, 4vw, 40px);
-  --titulos: "Montserrat", "Gotham", system-ui, sans-serif;
+  --titulos: "Bricolage Grotesque", "Gotham", system-ui, sans-serif;
+  --cuerpo: "Instrument Sans", system-ui, sans-serif;
   --maquina: "Special Elite", "Courier New", monospace;
   --codigo: "Source Code Pro", ui-monospace, monospace;
 }
@@ -38,7 +55,7 @@ body {
   background-size: 640px;
   background-blend-mode: soft-light;
   color: var(--texto);
-  font: 500 17px/1.6 var(--titulos);
+  font: 400 17px/1.6 var(--cuerpo);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -54,7 +71,7 @@ a { color: inherit; }
   color: var(--amarillo);
 }
 h1, h2, h3 { font-family: var(--titulos); margin: 0; line-height: 1.05; }
-h2 { font-weight: 900; font-size: clamp(32px, 5vw, 54px); letter-spacing: -.015em; }
+h2 { font-weight: 800; font-size: clamp(32px, 5vw, 54px); letter-spacing: -.015em; }
 p { margin: 0; }
 
 /* ------------------------------------------------ botones */
@@ -88,17 +105,17 @@ p { margin: 0; }
 .portada { position: relative; padding: clamp(28px, 6vw, 72px) 0 clamp(64px, 9vw, 120px); }
 .fantasma {
   position: absolute; left: -2vw; top: -1vw; z-index: 0;
-  font: 900 clamp(120px, 22vw, 330px)/0.82 var(--titulos);
+  font: 800 clamp(120px, 22vw, 330px)/0.82 var(--titulos);
   color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.07);
   letter-spacing: -.02em; pointer-events: none; user-select: none; white-space: nowrap;
 }
 .portada .envoltura { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
 .portada h1 {
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(42px, 6.6vw, 82px);
   letter-spacing: -.03em;
   line-height: .95;
-  margin: 18px 0 26px;
+  margin: 28px 0 26px;
 }
 .portada h1 span { color: var(--amarillo); display: block; }
 .bajada { font-size: clamp(18px, 2vw, 21px); color: #cfccc4; max-width: 33em; }
@@ -171,7 +188,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   background: rgba(236,229,211,.75);
   mix-blend-mode: multiply;
 }
-.caso h2 { margin: 16px 0 26px; }
+.caso h2 { margin: 0 0 26px; }
 .caso .texto p + p { margin-top: 16px; }
 .caso .texto p { color: #cfccc4; max-width: 34em; }
 .remate {
@@ -183,17 +200,18 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 .pasos .envoltura { display: grid; grid-template-columns: 340px 1fr; gap: clamp(32px, 6vw, 88px); }
 .pasos .titulo { position: sticky; top: 32px; align-self: start; }
 .pasos .titulo p { margin-top: 18px; color: var(--apagado); }
-.lista-pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
-.lista-pasos li { display: grid; grid-template-columns: 84px 1fr; gap: 8px; padding: 30px 0; border-top: 1px solid var(--linea); }
-.lista-pasos li:last-child { border-bottom: 1px solid var(--linea); }
-.lista-pasos .num { font: 400 40px/1 var(--maquina); color: var(--amarillo); }
-.lista-pasos h3 { font-size: 23px; font-weight: 800; margin-bottom: 10px; }
-.lista-pasos p { color: #cfccc4; }
-.lista-pasos .nota { margin-top: 10px; font-size: 14px; color: var(--apagado); }
+.etapa { padding: 30px 0; border-top: 1px solid var(--linea); }
+.etapa:last-child { border-bottom: 1px solid var(--linea); }
+.etapa h3 { font-size: 23px; font-weight: 800; margin-bottom: 10px; }
+.etapa p { color: #cfccc4; max-width: 38em; }
+.etapa .nota { margin-top: 10px; font-size: 14px; color: var(--apagado); }
+.captura { margin: 22px 0 0; max-width: 468px; }
+.captura img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linea); }
+.captura figcaption { margin-top: 10px; font-size: 14px; color: var(--apagado); }
 
 /* panel en el celular */
 .panel .envoltura { display: grid; grid-template-columns: 1fr 360px; gap: clamp(40px, 7vw, 96px); align-items: center; }
-.panel h2 { margin: 16px 0 22px; }
+.panel h2 { margin: 0 0 22px; }
 .panel .intro { color: #cfccc4; max-width: 32em; }
 .funciones { margin: 36px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
 .funciones div { padding: 18px 0; border-top: 1px solid var(--linea); }
@@ -223,7 +241,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 
 /* sí / no */
 .claro .envoltura > .cabeza { max-width: 720px; }
-.claro h2 { margin-top: 16px; }
 .tabla-claro { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; }
 .tabla-claro > div { padding: 28px clamp(20px, 3vw, 36px); }
 .tabla-claro > div + div { border-left: 1px solid var(--linea); background: rgba(0,0,0,.25); }
@@ -240,7 +257,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 
 /* seguridad */
 .seguridad .envoltura { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 96px); align-items: start; }
-.seguridad h2 { margin: 16px 0 0; }
+.seguridad h2 { margin: 0; }
 .seguridad .cuerpo p { color: #cfccc4; }
 .seguridad .cuerpo p + p { margin-top: 18px; }
 .seguridad .cuerpo strong { color: var(--texto); }
@@ -308,8 +325,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   .funciones { grid-template-columns: 1fr; }
   .tabla-claro { grid-template-columns: 1fr; }
   .tabla-claro > div + div { border-left: 0; border-top: 1px solid var(--linea); }
-  .lista-pasos li { grid-template-columns: 56px 1fr; }
-  .lista-pasos .num { font-size: 30px; }
   .ficha dl { grid-template-columns: 1fr; }
   .comprobante { transform: rotate(-1.5deg); }
   .sello { right: 8px; }
@@ -327,14 +342,14 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 
 <header class="cabecera">
   <div class="envoltura">
-    <a class="marca" href="#" aria-label="Turing Tech, inicio">
+    <a class="marca" href="./" aria-label="Turing Tech, inicio">
       <img class="emblema" src="assets/emblema.png" alt="" width="40" height="36">
       <img class="palabra" src="assets/wordmark.png" alt="Turing Tech" width="150" height="16">
     </a>
     <nav aria-label="Secciones">
       <a class="simple" href="#como">Cómo se instala</a>
       <a class="simple" href="#preguntas">Preguntas</a>
-      <a class="boton boton-lleno" href="#" data-whatsapp>Pedilo</a>
+      <a class="boton boton-lleno" data-whatsapp>Pedilo</a>
     </nav>
   </div>
 </header>
@@ -345,13 +360,12 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
     <div class="fantasma" aria-hidden="true">TURING</div>
     <div class="envoltura">
       <div>
-        <p class="etiqueta">Avisador de pagos para el mostrador</p>
         <h1>Cobrá tranquilo. <span>Si entró, suena.</span></h1>
         <p class="bajada">Un parlante en tu mostrador que te dice en voz alta cada transferencia que
           llega a tu cuenta de <strong>Mercado Pago</strong>. La confirmación sale de tu cuenta, no de
           la pantalla de otro: no tenés que pedir el comprobante ni frenar la venta para revisar la app.</p>
         <div class="acciones">
-          <a class="boton boton-lleno" href="#" data-whatsapp>
+          <a class="boton boton-lleno" data-whatsapp>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
             Pedilo por WhatsApp</a>
           <a class="boton boton-linea" href="#como">Cómo se instala</a>
@@ -380,7 +394,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
           <defs><path id="giro" d="M200,200 m-172,0 a172,172 0 1,1 344,0 a172,172 0 1,1 -344,0"/></defs>
           <circle cx="200" cy="200" r="150" fill="none" stroke="#2e2d29" stroke-width="1"/>
           <circle cx="200" cy="200" r="194" fill="none" stroke="#2a2925" stroke-width="1" stroke-dasharray="2 7"/>
-          <text font-family="Montserrat, sans-serif" font-weight="800" font-size="15" fill="#6d6a61" letter-spacing="14.6">
+          <text font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#6d6a61" letter-spacing="14.2">
             <textPath href="#giro">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</textPath>
           </text>
           <g fill="#2b2a26">
@@ -433,14 +447,14 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
         <div class="sello">No entró</div>
       </div>
       <div class="texto">
-        <p class="etiqueta">Por qué importa</p>
-        <h2>El comprobante lo muestra el otro. La confirmación, que sea tuya.</h2>
+        <h2>Confirmá el pago desde tu cuenta, no desde la pantalla del cliente.</h2>
         <p>Hoy, para saber si te pagaron, dependés de lo que el cliente te muestra en su celular. Y un
           comprobante se arma en segundos con una app: se ve igual al real. La otra opción es abrir tu
           app en cada venta, con la cola esperando.</p>
-        <p>El avisador te da una forma propia de verificar. Consulta tu cuenta de Mercado Pago y te dice
-          el monto cuando la plata ya llegó. Si no llegó, no dice nada.</p>
-        <p class="remate">No tenés que revisar pantallas ni desconfiar de nadie. Escuchás y seguís atendiendo.</p>
+        <p>El avisador consulta tu cuenta de Mercado Pago y dice el monto cuando la plata ya está
+          acreditada. Mientras no haya un cobro en tu cuenta, no suena.</p>
+        <p class="remate">Mientras el parlante avisa, seguís atendiendo: no hace falta mirar la pantalla
+          del cliente ni abrir tu app en cada venta.</p>
       </div>
     </div>
   </section>
@@ -449,37 +463,32 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   <section class="pasos separada" id="como">
     <div class="envoltura">
       <div class="titulo">
-        <p class="etiqueta">Cómo se instala</p>
-        <h2 style="margin-top:16px">Se arma con el celular, sin técnicos.</h2>
+        <h2>Se arma con el celular, sin técnicos.</h2>
         <p>Necesitás wifi de 2,4 GHz (el de casi todos los routers) y un cargador de celular.</p>
       </div>
-      <ol class="lista-pasos">
-        <li>
-          <span class="num">01</span>
-          <div>
-            <h3>Enchufalo y pasale el wifi</h3>
-            <p>Al prenderlo por primera vez te pide que lo conectes. Desde el celular entrás a la red
-              <span class="maquina">Avisador</span>, elegís tu wifi y ponés la clave.</p>
-            <p class="nota">Si en el local no hay wifi, puede usar internet compartido desde un celular.</p>
-          </div>
-        </li>
-        <li>
-          <span class="num">02</span>
-          <div>
-            <h3>Escaneá el QR y conectá tu Mercado Pago</h3>
-            <p>El QR está en el aparato. Te lleva a la página de Mercado Pago, entrás con tu cuenta y
-              aceptás. Tu clave no pasa por nosotros.</p>
-          </div>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <div>
-            <h3>Listo: cada pago se confirma solo</h3>
-            <p>Desde ahí, cuando te transfieren, el parlante dice el monto. Si se corta el wifi, también
-              te avisa: nunca te quedás creyendo que anda cuando no.</p>
-          </div>
-        </li>
-      </ol>
+      <div class="etapas">
+        <article class="etapa">
+          <h3>Enchufalo y pasale el wifi</h3>
+          <p>Al prenderlo por primera vez te pide que lo conectes. Desde el celular entrás a la red
+            <span class="maquina">Avisador</span>, elegís tu wifi y ponés la clave.</p>
+          <p class="nota">Si en el local no hay wifi, puede usar internet compartido desde un celular.</p>
+        </article>
+        <article class="etapa">
+          <h3>Escaneá el QR y conectá tu Mercado Pago</h3>
+          <p>El QR está pegado en el aparato y abre esta página. Después pasás a Mercado Pago, entrás con
+            tu cuenta y aceptás. Tu clave no pasa por nosotros.</p>
+          <figure class="captura">
+            <img src="assets/activar.png" width="937" height="549" loading="lazy"
+              alt="Página de activación del parlante: el título dice Activá tu parlante y hay un botón celeste, Conectar con Mercado Pago.">
+            <figcaption>Captura real de la página que abre el QR.</figcaption>
+          </figure>
+        </article>
+        <article class="etapa">
+          <h3>Desde ahí, cada pago se confirma solo</h3>
+          <p>Cuando te transfieren, el parlante dice el monto. Si se corta el wifi, también lo dice en voz
+            alta, así sabés en el momento que no está funcionando.</p>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -487,7 +496,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   <section class="panel separada">
     <div class="envoltura">
       <div>
-        <p class="etiqueta">Desde tu celular</p>
         <h2>Lo manejás desde una página, sin instalar nada.</h2>
         <p class="intro">Abrís la página del avisador y tenés todo a mano, aunque estés fuera del local.
           Si te queda una duda, la lista de cobros del día te muestra lo que entró, con hora y monto.</p>
@@ -531,7 +539,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   <section class="claro separada">
     <div class="envoltura">
       <div class="cabeza">
-        <p class="etiqueta">Sin letra chica</p>
         <h2>Lo que hace y lo que no.</h2>
       </div>
       <div class="tabla-claro">
@@ -547,10 +554,10 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
         <div class="no">
           <h3>No hace</h3>
           <ul>
-            <li>No dice quién te pagó.<small>Mercado Pago no comparte el nombre de quien transfiere.</small></li>
-            <li>No muestra ni dice tu saldo.</li>
+            <li>No dice quién te pagó, porque Mercado Pago no comparte el nombre de quien transfiere.</li>
+            <li>No dice ni muestra tu saldo, solo el monto de cada cobro.</li>
             <li>No mueve plata ni hace pagos.</li>
-            <li>No anuncia otras billeteras ni bancos.<small>Por ahora es solo para Mercado Pago.</small></li>
+            <li>No anuncia otras billeteras ni bancos: por ahora es solo para Mercado Pago.</li>
           </ul>
         </div>
       </div>
@@ -561,7 +568,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   <section class="seguridad separada">
     <div class="envoltura">
       <div>
-        <p class="etiqueta">Tu cuenta</p>
         <h2>Qué permiso le das y por qué.</h2>
       </div>
       <div class="cuerpo">
@@ -579,8 +585,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   <!-- ============================================================ FICHA -->
   <section class="ficha separada">
     <div class="envoltura">
-      <p class="etiqueta">Ficha técnica</p>
-      <h2 style="margin-top:16px">Chico, para el mostrador.</h2>
+      <h2>Chico, para el mostrador.</h2>
       <dl>
         <div><dt>Medidas</dt><dd>7 × 11,8 × 6 cm<small>Va parado, mirando al cliente</small></dd></div>
         <div><dt>Conexión</dt><dd>Wifi 2,4 GHz<small>O internet compartido desde un celular</small></dd></div>
@@ -596,8 +601,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   <section class="preguntas separada" id="preguntas">
     <div class="envoltura">
       <div>
-        <p class="etiqueta">Preguntas</p>
-        <h2 style="margin-top:16px">Lo que nos suelen preguntar.</h2>
+        <h2>Lo que nos suelen preguntar.</h2>
       </div>
       <div>
         <details>
@@ -608,7 +612,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
         <details>
           <summary>¿Me pueden engañar con un comprobante falso?</summary>
           <p>El avisador no depende de nada que te muestre el cliente. El aviso sale de los cobros de tu
-            propia cuenta: si la plata no entró, no suena, tenga el comprobante que tenga.</p>
+            propia cuenta: si la plata no entró, no suena, aunque el cliente muestre un comprobante.</p>
         </details>
         <details>
           <summary>¿Cuánto tarda en avisar?</summary>
@@ -653,7 +657,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
           <h2>Cobrá tranquilo, sin pedir comprobantes.</h2>
           <p id="contacto-texto">Escribinos por WhatsApp y te contamos precio y entrega.</p>
         </div>
-        <a class="boton boton-lleno" href="#" data-whatsapp>
+        <a class="boton boton-lleno" data-whatsapp>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
           Pedilo por WhatsApp</a>
       </div>
@@ -663,7 +667,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 
 <footer class="pie">
   <div class="envoltura">
-    <a class="marca" href="#" aria-label="Turing Tech, inicio">
+    <a class="marca" href="./" aria-label="Turing Tech, inicio">
       <img class="emblema" src="assets/emblema.png" alt="" width="40" height="36">
       <img class="palabra" src="assets/wordmark.png" alt="Turing Tech" width="170" height="18">
     </a>
