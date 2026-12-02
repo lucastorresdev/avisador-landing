@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avisador de pagos · Turing Tech</title>
+<title>Parlantito · Turing Tech</title>
 <meta name="description" content="Un parlante para el mostrador que te confirma en voz alta cada transferencia que entra a tu Mercado Pago. Verificás vos, sin depender del comprobante del cliente.">
 <meta name="theme-color" content="#161616">
 <link rel="canonical" href="https://lucastorresdev.github.io/avisador-landing/">
@@ -11,14 +11,14 @@
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Turing Tech">
 <meta property="og:url" content="https://lucastorresdev.github.io/avisador-landing/">
-<meta property="og:title" content="Avisador de pagos · Turing Tech">
+<meta property="og:title" content="Parlantito · Turing Tech">
 <meta property="og:description" content="Un parlante para el mostrador que dice en voz alta cada transferencia que entra a tu Mercado Pago.">
 <meta property="og:image" content="https://lucastorresdev.github.io/avisador-landing/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Avisador de pagos de Turing Tech: Cobrá tranquilo. Si entró, suena.">
+<meta property="og:image:alt" content="Parlantito, de Turing Tech. Cobrá tranquilo, sin pedir comprobantes.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Avisador de pagos · Turing Tech">
+<meta name="twitter:title" content="Parlantito · Turing Tech">
 <meta name="twitter:description" content="Un parlante para el mostrador que dice en voz alta cada transferencia que entra a tu Mercado Pago.">
 <meta name="twitter:image" content="https://lucastorresdev.github.io/avisador-landing/assets/og.png">
 <link rel="icon" href="assets/favicon.png">
@@ -89,6 +89,36 @@ p { margin: 0; }
 .boton-linea { border: 1.5px solid #5a5850; color: var(--texto); }
 .boton-linea:hover { border-color: var(--amarillo); color: var(--amarillo); }
 .boton svg { width: 20px; height: 20px; flex: none; }
+button.boton { border: 0; cursor: pointer; }
+
+/* lista de espera */
+.lista {
+  width: min(480px, calc(100% - 32px)); padding: 0; border: 1px solid var(--linea); border-radius: 18px;
+  background: var(--carbon); color: var(--texto);
+}
+.lista::backdrop { background: rgba(0,0,0,.72); }
+.lista form { position: relative; padding: 32px clamp(22px, 5vw, 34px) 30px; display: grid; gap: 16px; }
+.lista h2 { font-size: 30px; padding-right: 36px; }
+.lista .intro-lista { color: #cfccc4; margin-top: -6px; }
+.lista label { display: grid; gap: 6px; font: 600 14px/1.2 var(--cuerpo); color: var(--apagado); }
+.lista input[type="text"], .lista input[type="email"], .lista input[type="tel"] {
+  min-height: 50px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #4a4840;
+  background: #121211; color: var(--texto); font: 400 16px/1.2 var(--cuerpo);
+}
+.lista input:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 1px; border-color: var(--amarillo); }
+.lista .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lista .aviso-lista { font-size: 13.5px; color: var(--apagado); }
+.lista .estado-lista { min-height: 1.4em; font-size: 15px; color: var(--amarillo); }
+.lista .estado-lista.error { color: #ff9b8f; }
+.lista button[type="submit"] { justify-content: center; }
+.lista button[type="submit"][disabled] { opacity: .6; cursor: default; }
+.lista .cerrar {
+  position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%;
+  border: 0; background: transparent; color: var(--apagado); font: 400 28px/1 var(--cuerpo); cursor: pointer;
+}
+.lista .cerrar:hover { color: var(--texto); }
+.lista form[data-hecho] label, .lista form[data-hecho] .aviso-lista, .lista form[data-hecho] button[type="submit"],
+.lista form[data-hecho] .intro-lista { display: none; }
 
 /* ------------------------------------------------ cabecera */
 .cabecera { padding: 22px 0; position: relative; z-index: 2; }
@@ -167,26 +197,46 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 
 /* el problema */
 .caso .envoltura { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 96px); align-items: center; }
+/* Comprobante de ejemplo, con el aspecto de la app de Mercado Pago (amarillo, blanco, verde de
+   "aprobado", texto gris). Sin logo ni tipografía propia de la marca. */
 .comprobante {
   position: relative; transform: rotate(-2.5deg);
-  background: var(--hueso); color: var(--papel-tinta);
-  padding: 30px 28px 34px; border-radius: 4px; max-width: 380px; justify-self: center; width: 100%;
+  background: #fff; color: rgba(0,0,0,.9);
+  border-radius: 10px; max-width: 380px; justify-self: center; width: 100%;
   box-shadow: 0 24px 50px rgba(0,0,0,.5);
-  font: 400 17px/1.55 var(--maquina);
+  font: 400 16px/1.4 var(--cuerpo);
 }
-.comprobante::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
-  background: linear-gradient(-45deg, transparent 6px, var(--hueso) 0) 0 0 / 14px 10px repeat-x,
-              linear-gradient(45deg, transparent 6px, var(--hueso) 0) 0 0 / 14px 10px repeat-x;
-}
-.comprobante .renglon { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed #b9b19c; padding: 7px 0; }
-.comprobante .importe { font-size: 34px; margin: 6px 0 14px; letter-spacing: -.01em; }
+.mp-barra { background: #ffe600; border-radius: 10px 10px 0 0; padding: 15px 22px; font: 600 16px/1 var(--cuerpo); }
+.mp-cuerpo { padding: 22px 22px 8px; }
+.mp-estado { display: flex; align-items: center; gap: 10px; font: 600 16px/1.2 var(--cuerpo); color: #00a650; }
+.mp-estado svg { width: 28px; height: 28px; flex: none; }
+.mp-importe { margin: 14px 0 8px; font: 400 40px/1 var(--cuerpo); letter-spacing: -.01em; }
+.mp-importe sup { font-size: 17px; margin-left: 2px; vertical-align: 17px; }
+.comprobante .renglon { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-top: 1px solid #eee; font-size: 15px; }
+.comprobante .renglon span:first-child { color: rgba(0,0,0,.55); }
+.comprobante .renglon span:last-child { text-align: right; }
+/* sello grande que cae sobre el comprobante cuando entra en pantalla */
 .sello {
-  position: absolute; right: -14px; bottom: 34px; transform: rotate(-14deg);
-  border: 3px solid #b8322a; color: #b8322a; border-radius: 6px;
-  padding: 6px 12px; font: 800 18px/1.1 var(--titulos); letter-spacing: .06em; text-transform: uppercase;
-  background: rgba(236,229,211,.75);
-  mix-blend-mode: multiply;
+  position: absolute; left: -5%; right: -5%; top: 50%; z-index: 1;
+  transform: translateY(-50%) rotate(-12deg);
+  padding: 34px 0; text-align: center; border-radius: 12px;
+  background: rgba(215,38,30,.08); color: rgba(215,38,30,.72); border: 7px solid #d7261e;
+  outline: 3px solid #d7261e; outline-offset: 5px;
+  font: 800 clamp(58px, 7vw, 88px)/1 var(--titulos); letter-spacing: .02em;
+  pointer-events: none;
+}
+.comprobante.esperando .sello { opacity: 0; }
+.comprobante.golpe .sello { animation: golpe .5s cubic-bezier(.2,.9,.3,1) both; }
+.comprobante.golpe { animation: sacudida .4s linear .3s; }
+@keyframes golpe {
+  0% { opacity: 0; transform: translateY(-50%) rotate(-24deg) scale(2.6); }
+  55% { opacity: 1; transform: translateY(-50%) rotate(-10deg) scale(.92); }
+  75% { transform: translateY(-50%) rotate(-13deg) scale(1.06); }
+  100% { opacity: 1; transform: translateY(-50%) rotate(-12deg) scale(1); }
+}
+@keyframes sacudida {
+  0%, 100% { translate: 0 0; } 20% { translate: -9px 3px; } 40% { translate: 8px -2px; }
+  60% { translate: -5px 1px; } 80% { translate: 3px 0; }
 }
 .caso h2 { margin: 0 0 26px; }
 .caso .texto p + p { margin-top: 16px; }
@@ -195,19 +245,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   margin-top: 30px !important; padding-left: 18px; border-left: 3px solid var(--amarillo);
   color: var(--texto) !important; font-weight: 700; font-size: 19px;
 }
-
-/* pasos */
-.pasos .envoltura { display: grid; grid-template-columns: 340px 1fr; gap: clamp(32px, 6vw, 88px); }
-.pasos .titulo { position: sticky; top: 32px; align-self: start; }
-.pasos .titulo p { margin-top: 18px; color: var(--apagado); }
-.etapa { padding: 30px 0; border-top: 1px solid var(--linea); }
-.etapa:last-child { border-bottom: 1px solid var(--linea); }
-.etapa h3 { font-size: 23px; font-weight: 800; margin-bottom: 10px; }
-.etapa p { color: #cfccc4; max-width: 38em; }
-.etapa .nota { margin-top: 10px; font-size: 14px; color: var(--apagado); }
-.captura { margin: 22px 0 0; max-width: 468px; }
-.captura img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linea); }
-.captura figcaption { margin-top: 10px; font-size: 14px; color: var(--apagado); }
 
 /* panel en el celular */
 .panel .envoltura { display: grid; grid-template-columns: 1fr 360px; gap: clamp(40px, 7vw, 96px); align-items: center; }
@@ -255,12 +292,28 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 .tabla-claro .no li::before { content: "×"; color: var(--apagado); font-size: 22px; top: 8px; }
 .tabla-claro small { display: block; color: var(--apagado); font-size: 14px; margin-top: 2px; }
 
-/* seguridad */
-.seguridad .envoltura { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 96px); align-items: start; }
-.seguridad h2 { margin: 0; }
-.seguridad .cuerpo p { color: #cfccc4; }
-.seguridad .cuerpo p + p { margin-top: 18px; }
-.seguridad .cuerpo strong { color: var(--texto); }
+/* confianza */
+.confianza .envoltura { max-width: 900px; }
+.confianza .cabeza p { margin-top: 18px; color: #cfccc4; max-width: 36em; }
+.confianza h3 { font-size: 20px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+.clave { margin-top: 40px; padding: 24px 28px; border: 1px solid var(--linea); border-left: 4px solid var(--amarillo); border-radius: 12px; }
+.clave p { color: #cfccc4; max-width: 40em; }
+.resalta { color: var(--amarillo); font-weight: 700; }
+.aclaracion { margin-top: 36px; color: #cfccc4; max-width: 40em; }
+.permiso { width: 100%; margin-top: 18px; border-collapse: collapse; text-align: left; }
+.permiso th, .permiso td { padding: 15px 18px 15px 0; border-bottom: 1px solid var(--linea); vertical-align: top; text-align: left; }
+.permiso thead th { font: 500 13px/1.3 var(--codigo); letter-spacing: .08em; text-transform: uppercase; color: var(--apagado); }
+.permiso tbody th { font-weight: 600; width: 46%; }
+.permiso td { color: #cfccc4; }
+.permiso td strong { color: var(--amarillo); }
+.sin-transferir {
+  margin-top: 44px; color: var(--texto); text-transform: uppercase;
+  font: 800 clamp(34px, 6vw, 58px)/1.02 var(--titulos); letter-spacing: -.01em; text-wrap: balance;
+}
+.sin-transferir span { color: var(--amarillo); }
+.quienes { margin-top: 28px; font-weight: 600; }
+.tranqui { margin-top: 14px; font-size: 14.5px; color: var(--apagado); }
+.tranqui a { color: var(--texto); text-underline-offset: 3px; }
 
 /* ficha técnica */
 .ficha dl { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea); }
@@ -309,14 +362,18 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 
 /* ------------------------------------------------ celular */
 @media (max-width: 920px) {
-  .portada .envoltura, .caso .envoltura, .pasos .envoltura, .panel .envoltura,
-  .seguridad .envoltura, .preguntas .envoltura { grid-template-columns: 1fr; }
+  .portada .envoltura, .caso .envoltura, .panel .envoltura,
+  .preguntas .envoltura { grid-template-columns: 1fr; }
   .escena { width: min(100%, 380px); order: -1; margin-bottom: -10px; }
-  .pasos .titulo { position: static; }
   .ficha dl { grid-template-columns: 1fr 1fr; }
   .cierre .caja { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .clave { padding: 20px; }
+  .permiso thead { display: none; }
+  .permiso tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .permiso th, .permiso td { display: block; width: auto !important; padding: 0; border: 0; }
+  .permiso td { margin-top: 4px; }
   body { font-size: 16px; }
   .cabecera nav a.simple { display: none; }
   .marca img.palabra { display: none; }
@@ -327,7 +384,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   .tabla-claro > div + div { border-left: 0; border-top: 1px solid var(--linea); }
   .ficha dl { grid-template-columns: 1fr; }
   .comprobante { transform: rotate(-1.5deg); }
-  .sello { right: 8px; }
   .pie .envoltura { grid-template-columns: 1fr; }
   .pie blockquote { justify-self: start; text-align: left; }
   .acciones .boton { flex: 1 1 100%; justify-content: center; }
@@ -347,9 +403,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
       <img class="palabra" src="assets/wordmark.png" alt="Turing Tech" width="150" height="16">
     </a>
     <nav aria-label="Secciones">
-      <a class="simple" href="#como">Cómo se instala</a>
       <a class="simple" href="#preguntas">Preguntas</a>
-      <a class="boton boton-lleno" data-whatsapp>Pedilo</a>
+      <button class="boton boton-lleno" type="button" data-lista>Lista de espera</button>
     </nav>
   </div>
 </header>
@@ -360,16 +415,14 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
     <div class="fantasma" aria-hidden="true">TURING</div>
     <div class="envoltura">
       <div>
-        <h1>Cobrá tranquilo. <span>Si entró, suena.</span></h1>
+        <h1>Cobrá tranquilo, <span>sin pedir comprobantes.</span></h1>
         <p class="bajada">Un parlante en tu mostrador que te dice en voz alta cada transferencia que
-          llega a tu cuenta de <strong>Mercado Pago</strong>. La confirmación sale de tu cuenta, no de
-          la pantalla de otro: no tenés que pedir el comprobante ni frenar la venta para revisar la app.</p>
+          llega a tu cuenta de <strong>Mercado Pago</strong>.</p>
         <div class="acciones">
-          <a class="boton boton-lleno" data-whatsapp>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
-            Pedilo por WhatsApp</a>
-          <a class="boton boton-linea" href="#como">Cómo se instala</a>
+          <button class="boton boton-lleno" type="button" data-lista>Sumate a la lista de espera</button>
         </div>
+        <p class="tranqui">Para anotarte no tenés que conectar ninguna cuenta.
+          <a href="#confianza">Cómo cuidamos la tuya</a></p>
 
         <div class="demo" aria-labelledby="demo-titulo">
           <div class="demo-cabeza">
@@ -438,57 +491,61 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   <section class="caso separada" id="caso">
     <div class="envoltura">
       <div class="comprobante" aria-hidden="true">
-        <div style="font-size:14px;letter-spacing:.08em">COMPROBANTE DE TRANSFERENCIA</div>
-        <div class="importe">$ 18.400,00</div>
-        <div class="renglon"><span>Para</span><span>Tu comercio</span></div>
-        <div class="renglon"><span>Fecha</span><span>Hoy, 19:42</span></div>
-        <div class="renglon"><span>Operación</span><span>N.º 7731••••</span></div>
-        <div class="renglon" style="border:0"><span>Estado</span><span>Aprobada</span></div>
-        <div class="sello">No entró</div>
+        <div class="mp-barra">Comprobante de transferencia</div>
+        <div class="mp-cuerpo">
+          <div class="mp-estado">
+            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#00a650"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Aprobada
+          </div>
+          <div class="mp-importe">$ 18.400<sup>00</sup></div>
+          <div class="renglon"><span>Para</span><span>Tu comercio</span></div>
+          <div class="renglon"><span>Fecha</span><span>Hoy, 19:42</span></div>
+          <div class="renglon"><span>Número de operación</span><span>7731••••</span></div>
+        </div>
+        <div class="sello">¡FALSO!</div>
       </div>
       <div class="texto">
         <h2>Confirmá el pago desde tu cuenta, no desde la pantalla del cliente.</h2>
         <p>Hoy, para saber si te pagaron, dependés de lo que el cliente te muestra en su celular. Y un
-          comprobante se arma en segundos con una app: se ve igual al real. La otra opción es abrir tu
+          comprobante es muy fácil de falsificar. La otra opción es abrir tu
           app en cada venta, con la cola esperando.</p>
-        <p>El avisador consulta tu cuenta de Mercado Pago y dice el monto cuando la plata ya está
+        <p>Parlantito consulta tu cuenta de Mercado Pago y dice el monto cuando la plata ya está
           acreditada. Mientras no haya un cobro en tu cuenta, no suena.</p>
-        <p class="remate">Mientras el parlante avisa, seguís atendiendo: no hace falta mirar la pantalla
-          del cliente ni abrir tu app en cada venta.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============================================================ CÓMO SE INSTALA -->
-  <section class="pasos separada" id="como">
+  <!-- ============================================================ CONFIANZA -->
+  <section class="confianza separada" id="confianza">
     <div class="envoltura">
-      <div class="titulo">
-        <h2>Se arma con el celular, sin técnicos.</h2>
-        <p>Necesitás wifi de 2,4 GHz (el de casi todos los routers) y un cargador de celular.</p>
+      <div class="cabeza">
+        <h2>Conectás tu cuenta sin darnos tu clave.</h2>
+        <p>Parlantito necesita ver los cobros que te entran, y para nosotros es importante que entiendas qué
+          permisos nos das al conectarlo con tu cuenta de Mercado Pago.</p>
       </div>
-      <div class="etapas">
-        <article class="etapa">
-          <h3>Enchufalo y pasale el wifi</h3>
-          <p>Al prenderlo por primera vez te pide que lo conectes. Desde el celular entrás a la red
-            <span class="maquina">Avisador</span>, elegís tu wifi y ponés la clave.</p>
-          <p class="nota">Si en el local no hay wifi, puede usar internet compartido desde un celular.</p>
-        </article>
-        <article class="etapa">
-          <h3>Escaneá el QR y conectá tu Mercado Pago</h3>
-          <p>El QR está pegado en el aparato y abre esta página. Después pasás a Mercado Pago, entrás con
-            tu cuenta y aceptás. Tu clave no pasa por nosotros.</p>
-          <figure class="captura">
-            <img src="assets/activar.png" width="937" height="549" loading="lazy"
-              alt="Página de activación del parlante: el título dice Activá tu parlante y hay un botón celeste, Conectar con Mercado Pago.">
-            <figcaption>Captura real de la página que abre el QR.</figcaption>
-          </figure>
-        </article>
-        <article class="etapa">
-          <h3>Desde ahí, cada pago se confirma solo</h3>
-          <p>Cuando te transfieren, el parlante dice el monto. Si se corta el wifi, también lo dice en voz
-            alta, así sabés en el momento que no está funcionando.</p>
-        </article>
+
+      <div class="clave">
+        <h3>Tu clave la ponés en Mercado Pago</h3>
+        <p>Tocás "Conectar con Mercado Pago", se abre la página <span class="resalta">oficial</span> de Mercado Pago, entrás ahí y aceptás.
+          Nosotros recibimos un permiso, <span class="resalta">nunca</span> tu clave.</p>
       </div>
+
+      <p class="sin-transferir">El permiso <span>no permite</span> transferir dinero, repito, <span>no permite</span> transferir dinero</p>
+
+      <p class="aclaracion">Pero sí vale la pena aclarar que Mercado Pago no ofrece un permiso que sirva solo para ver los cobros que
+        entran. El que entrega es un poco más amplio, así que te mostramos la diferencia.</p>
+      <table class="permiso">
+        <thead>
+          <tr><th scope="col">Con ese permiso se puede</th><th scope="col">Qué hace Parlantito</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Ver los cobros que te entran</th><td><strong>Los lee para decir el monto y después los descarta. No los almacena.</strong></td></tr>
+          <tr><th scope="row">Ver los pagos que hiciste</th><td>No los usa. Si aparecen en una consulta, los descarta.</td></tr>
+          <tr><th scope="row">Devolver o cancelar cobros</th><td>Nunca. No tiene esa función.</td></tr>
+        </tbody>
+      </table>
+
+      <p class="quienes">Parlantito lo diseña y fabrica Turing Tech. No es un producto de Mercado Pago.</p>
     </div>
   </section>
 
@@ -496,15 +553,12 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   <section class="panel separada">
     <div class="envoltura">
       <div>
-        <h2>Lo manejás desde una página, sin instalar nada.</h2>
-        <p class="intro">Abrís la página del avisador y tenés todo a mano, aunque estés fuera del local.
-          Si te queda una duda, la lista de cobros del día te muestra lo que entró, con hora y monto.</p>
+        <h2>Lo manejás desde una web, sin instalar nada.</h2>
+        <p class="intro">Abrís la web de Parlantito y tenés todo a mano, aunque estés fuera del local.</p>
         <dl class="funciones">
           <div><dt>Volumen</dt><dd>Lo subís o bajás y probás cómo suena ahí mismo.</dd></div>
-          <div><dt>Horarios</dt><dd>Fuera del horario no habla. Los cobros quedan anotados igual.</dd></div>
+          <div><dt>Horarios</dt><dd>Fuera del horario no habla.</dd></div>
           <div><dt>Pausa</dt><dd>Para una reunión o un rato de silencio, con un toque.</dd></div>
-          <div><dt>Repetir el último</dt><dd>¿No llegaste a escuchar? Lo vuelve a decir con la hora.</dd></div>
-          <div><dt>Cobros del día</dt><dd>La lista de lo que entró hoy, con hora y monto.</dd></div>
           <div><dt>Cambiar de wifi</dt><dd>Si cambiás de router, lo pasás a la red nueva desde ahí.</dd></div>
         </dl>
       </div>
@@ -524,11 +578,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
             <div class="fila"><strong>Pausa</strong><span class="llave"></span></div>
           </div>
           <div class="tarjeta">
-            <div class="fila" style="margin-bottom:6px"><strong>Cobros de hoy</strong><span class="gris">4</span></div>
-            <div class="cobro"><span>19:42</span><span>$ 12.500</span></div>
-            <div class="cobro"><span>18:15</span><span>$ 3.200</span></div>
-            <div class="cobro"><span>17:58</span><span>$ 450</span></div>
-            <div class="cobro callado"><span>07:50</span><span>$ 9.000 · sin aviso</span></div>
+            <div class="fila"><strong>Wifi</strong><span class="gris">Cambiar</span></div>
           </div>
         </div>
       </div>
@@ -547,37 +597,19 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
           <ul>
             <li>Dice el monto de cada transferencia que entra a tu Mercado Pago.</li>
             <li>Avisa en voz alta si se queda sin wifi o sin conexión.</li>
-            <li>Funciona solo: no depende de que tengas el celular prendido.</li>
+            <li>Funciona solo y no depende de que tengas el celular prendido.</li>
             <li>Se actualiza por wifi, sin que tengas que llevarlo a ningún lado.</li>
           </ul>
         </div>
         <div class="no">
           <h3>No hace</h3>
           <ul>
+            <li>No mueve plata ni hace pagos.</li>
             <li>No dice quién te pagó, porque Mercado Pago no comparte el nombre de quien transfiere.</li>
             <li>No dice ni muestra tu saldo, solo el monto de cada cobro.</li>
-            <li>No mueve plata ni hace pagos.</li>
-            <li>No anuncia otras billeteras ni bancos: por ahora es solo para Mercado Pago.</li>
+            <li>No anuncia otras billeteras ni bancos. Por ahora es solo para Mercado Pago.</li>
           </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ SEGURIDAD -->
-  <section class="seguridad separada">
-    <div class="envoltura">
-      <div>
-        <h2>Qué permiso le das y por qué.</h2>
-      </div>
-      <div class="cuerpo">
-        <p>Lo conectás con el botón oficial de Mercado Pago. <strong>Nunca nos das tu clave</strong>, y
-          podés desvincularlo cuando quieras desde la página del avisador.</p>
-        <p>Mercado Pago no tiene un permiso que sea "solo ver los cobros que entran": el que da es más
-          amplio. Te lo decimos de entrada. <strong>Nosotros solo leemos los cobros recibidos</strong>, que
-          es lo que el parlante necesita para hablar.</p>
-        <p>Cada actualización viene firmada. Si alguien intenta cargarle un programa que no es nuestro,
-          el aparato lo rechaza.</p>
       </div>
     </div>
   </section>
@@ -606,13 +638,13 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
       <div>
         <details>
           <summary>¿Tengo que dejar el celular prendido o cerca?</summary>
-          <p>No. El avisador tiene su propia conexión al wifi y consulta tu cuenta solo. El celular lo
-            usás para instalarlo y para cambiar algo desde la página.</p>
+          <p>No. Parlantito tiene su propia conexión al wifi y consulta tu cuenta solo. El celular lo
+            usás para cambiar algo desde la web.</p>
         </details>
         <details>
           <summary>¿Me pueden engañar con un comprobante falso?</summary>
-          <p>El avisador no depende de nada que te muestre el cliente. El aviso sale de los cobros de tu
-            propia cuenta: si la plata no entró, no suena, aunque el cliente muestre un comprobante.</p>
+          <p>Parlantito no depende de nada que te muestre el cliente. El aviso sale de los cobros de tu
+            propia cuenta. Si la plata no entró, no suena, aunque el cliente muestre un comprobante.</p>
         </details>
         <details>
           <summary>¿Cuánto tarda en avisar?</summary>
@@ -626,7 +658,7 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
         </details>
         <details>
           <summary>¿Qué pasa si se corta el wifi?</summary>
-          <p>Avisa en voz alta que perdió la conexión, para que lo sepas en el momento. Cuando vuelve la
+          <p>Parlantito avisa en voz alta que perdió la conexión, para que lo sepas en el momento. Cuando vuelve la
             señal, se reconecta solo.</p>
         </details>
         <details>
@@ -635,9 +667,9 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
             "Maximizar compatibilidad").</p>
         </details>
         <details>
-          <summary>¿Suena de noche o cuando estoy cerrado?</summary>
-          <p>Solo en los horarios que elijas. Lo que entra fuera de horario o en pausa no se anuncia
-            después: queda en la lista de cobros del día.</p>
+          <summary>¿Suena de noche o cuando el local está cerrado?</summary>
+          <p>Vos configurás el horario de funcionamiento de Parlantito. Lo que entra fuera de horario o en pausa no se anuncia
+            después.</p>
         </details>
         <details>
           <summary>¿Es un producto de Mercado Pago?</summary>
@@ -654,12 +686,10 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
       <div class="caja">
         <img class="emblema-fondo" src="assets/emblema.png" alt="" aria-hidden="true">
         <div>
-          <h2>Cobrá tranquilo, sin pedir comprobantes.</h2>
-          <p id="contacto-texto">Escribinos por WhatsApp y te contamos precio y entrega.</p>
+          <h2>Cuando haya parlantes, te avisamos.</h2>
+          <p>Dejanos tu nombre, mail y celular y te escribimos apenas esté disponible.</p>
         </div>
-        <a class="boton boton-lleno" data-whatsapp>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
-          Pedilo por WhatsApp</a>
+        <button class="boton boton-lleno" type="button" data-lista>Sumate a la lista de espera</button>
       </div>
     </div>
   </section>
@@ -678,28 +708,72 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   </div>
 </footer>
 
+<dialog id="lista" class="lista" aria-labelledby="lista-titulo">
+  <form id="lista-form" novalidate>
+    <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="lista-titulo">Lista de espera</h2>
+    <p class="intro-lista">Dejanos tus datos y te escribimos apenas Parlantito esté disponible.</p>
+    <label>Nombre
+      <input type="text" name="nombre" autocomplete="name" required maxlength="80">
+    </label>
+    <label>Mail
+      <input type="email" name="email" autocomplete="email" required maxlength="120">
+    </label>
+    <label>Celular
+      <input type="tel" name="celular" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="11 2345 6789">
+    </label>
+    <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="aviso-lista">Usamos estos datos solo para avisarte cuando haya parlantes.</p>
+    <p class="estado-lista" id="lista-estado" role="status" aria-live="polite"></p>
+    <button class="boton boton-lleno" type="submit">Anotarme</button>
+  </form>
+</dialog>
+
 <script>
-// Número de WhatsApp (solo dígitos, con código de país, ej. "5491112345678") y mensaje precargado.
-// Mientras esté vacío, los botones de contacto avisan que falta poco y no llevan a ningún lado.
-const WHATSAPP = "";
-const MENSAJE = "Hola, quiero saber más del avisador de pagos.";
-document.querySelectorAll("[data-whatsapp]").forEach(a => {
-  if (!WHATSAPP) {
-    a.removeAttribute("href");
-    a.setAttribute("aria-disabled", "true");
-    a.style.cursor = "default";
-    a.style.opacity = ".75";
-    a.querySelectorAll("svg").forEach(x => x.remove());
-    a.textContent = "Próximamente";
-    return;
+// Lista de espera: los datos llegan por mail a través de FormSubmit.
+const LISTA_URL = "";
+const lista = document.getElementById("lista");
+const listaForm = document.getElementById("lista-form");
+const listaEstado = document.getElementById("lista-estado");
+document.querySelectorAll("[data-lista]").forEach(b => b.addEventListener("click", () => {
+  lista.showModal();
+  listaForm.querySelector("input[name=nombre]").focus();
+}));
+lista.querySelectorAll("[data-cerrar]").forEach(b => b.addEventListener("click", () => lista.close()));
+lista.addEventListener("click", e => { if (e.target === lista) lista.close(); });
+listaForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  listaEstado.className = "estado-lista";
+  if (!listaForm.checkValidity()) { listaForm.reportValidity(); return; }
+  const f = new FormData(listaForm);
+  if (f.get("_honey")) { listaForm.dataset.hecho = "1"; return; }   // un robot: no hacemos nada
+  if (!LISTA_URL) { listaEstado.className = "estado-lista error"; listaEstado.textContent = "La lista de espera todavía no está disponible."; return; }
+  const boton = listaForm.querySelector("button[type=submit]");
+  boton.disabled = true; listaEstado.textContent = "Enviando…";
+  try {
+    const r = await fetch(LISTA_URL, {
+      method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ nombre: f.get("nombre"), email: f.get("email"), celular: f.get("celular"),
+        _subject: "Lista de espera de Parlantito", _template: "table", _captcha: "false" })
+    });
+    if (!r.ok) throw new Error(r.status);
+    listaForm.dataset.hecho = "1";
+    listaEstado.textContent = "Listo, ya estás anotado. Te escribimos apenas haya novedades.";
+  } catch (err) {
+    boton.disabled = false;
+    listaEstado.className = "estado-lista error";
+    listaEstado.textContent = "No pudimos enviarlo. Probá de nuevo en un rato.";
   }
-  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`;
-  a.target = "_blank";
-  a.rel = "noopener";
 });
-if (!WHATSAPP) {
-  const aviso = document.getElementById("contacto-texto");
-  if (aviso) aviso.textContent = "Muy pronto vas a poder pedirlo desde acá.";
+// El sello cae cuando el comprobante se ve (sin animación si la persona pidió menos movimiento)
+const comprobante = document.querySelector(".comprobante");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  comprobante.classList.add("esperando");
+  new IntersectionObserver((vistas, ojo) => {
+    if (!vistas.some(v => v.isIntersecting)) return;
+    ojo.disconnect();
+    setTimeout(() => comprobante.classList.replace("esperando", "golpe"), 350);
+  }, { threshold: .75 }).observe(comprobante);
 }
 document.getElementById("anio").textContent = new Date().getFullYear();
 
