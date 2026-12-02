@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avisador de pagos · Turing Tech</title>
+<meta name="description" content="Un parlante para el mostrador que te confirma en voz alta cada transferencia que entra a tu Mercado Pago. Verificás vos, sin depender del comprobante del cliente.">
+<meta name="theme-color" content="#161616">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800;900&family=Special+Elite&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Paleta y letras sacadas de las piezas de Turing Tech:
+   amarillo #FFCC1B del logo, negro texturado, Gotham (acá Montserrat), máquina de escribir
+   (Veteran Typewriter → Special Elite) y Source Code. */
+:root {
+  --negro: #151515;
+  --carbon: #1e1e1d;
+  --linea: #34332f;
+  --amarillo: #ffcc1b;
+  --amarillo-osc: #c99b00;
+  --hueso: #ece5d3;
+  --texto: #e8e6e1;
+  --apagado: #9c9a93;
+  --papel-tinta: #2b2925;
+  --ancho: 1160px;
+  --lado: clamp(16px, 4vw, 40px);
+  --titulos: "Montserrat", "Gotham", system-ui, sans-serif;
+  --maquina: "Special Elite", "Courier New", monospace;
+  --codigo: "Source Code Pro", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--negro) url("assets/fondo.jpg") repeat;
+  background-size: 640px;
+  background-blend-mode: soft-light;
+  color: var(--texto);
+  font: 500 17px/1.6 var(--titulos);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--amarillo); outline-offset: 3px; border-radius: 4px; }
+.envoltura { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 var(--lado); }
+.maquina { font-family: var(--maquina); font-weight: 400; letter-spacing: .01em; }
+.etiqueta {
+  font: 500 13px/1 var(--codigo);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--amarillo);
+}
+h1, h2, h3 { font-family: var(--titulos); margin: 0; line-height: 1.05; }
+h2 { font-weight: 900; font-size: clamp(32px, 5vw, 54px); letter-spacing: -.015em; }
+p { margin: 0; }
+
+/* ------------------------------------------------ botones */
+.boton {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 0 26px;
+  border-radius: 999px;
+  font: 800 16px/1 var(--titulos);
+  text-decoration: none;
+  transition: transform .15s ease, background-color .15s ease, color .15s ease;
+}
+.boton:active { transform: translateY(1px); }
+.boton-lleno { background: var(--amarillo); color: #141414; }
+.boton-lleno:hover { background: #ffd84d; }
+.boton-linea { border: 1.5px solid #5a5850; color: var(--texto); }
+.boton-linea:hover { border-color: var(--amarillo); color: var(--amarillo); }
+.boton svg { width: 20px; height: 20px; flex: none; }
+
+/* ------------------------------------------------ cabecera */
+.cabecera { padding: 22px 0; position: relative; z-index: 2; }
+.cabecera .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.marca img.emblema { width: 40px; height: auto; }
+.marca img.palabra { width: 150px; height: auto; }
+.cabecera nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+.cabecera nav a.simple { text-decoration: none; color: var(--apagado); }
+.cabecera nav a.simple:hover { color: var(--texto); }
+.cabecera .boton { min-height: 44px; padding: 0 20px; font-size: 15px; }
+
+/* ------------------------------------------------ portada */
+.portada { position: relative; padding: clamp(28px, 6vw, 72px) 0 clamp(64px, 9vw, 120px); }
+.fantasma {
+  position: absolute; left: -2vw; top: -1vw; z-index: 0;
+  font: 900 clamp(120px, 22vw, 330px)/0.82 var(--titulos);
+  color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.07);
+  letter-spacing: -.02em; pointer-events: none; user-select: none; white-space: nowrap;
+}
+.portada .envoltura { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+.portada h1 {
+  font-weight: 900;
+  font-size: clamp(42px, 6.6vw, 82px);
+  letter-spacing: -.03em;
+  line-height: .95;
+  margin: 18px 0 26px;
+}
+.portada h1 span { color: var(--amarillo); display: block; }
+.bajada { font-size: clamp(18px, 2vw, 21px); color: #cfccc4; max-width: 33em; }
+.bajada strong { color: var(--texto); font-weight: 700; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+/* demo de sonido */
+.demo {
+  margin-top: 44px; padding: 20px 22px 22px;
+  border: 1px solid var(--linea); border-radius: 14px;
+  background: rgba(10,10,10,.55);
+  max-width: 560px;
+}
+.demo-cabeza { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.demo-cabeza p { font-size: 14px; color: var(--apagado); }
+.montos { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.monto {
+  appearance: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 46px; padding: 0 16px 0 12px;
+  border-radius: 10px; border: 1.5px solid #4a4840; background: transparent;
+  color: var(--texto); font: 600 16px/1 var(--codigo);
+}
+.monto:hover { border-color: var(--amarillo); }
+.monto[aria-pressed="true"] { background: var(--amarillo); color: #141414; border-color: var(--amarillo); }
+.monto svg { width: 18px; height: 18px; }
+.cinta {
+  margin-top: 16px; min-height: 1.6em;
+  font: 400 19px/1.4 var(--maquina); color: var(--hueso);
+}
+.cinta .cursor { display: inline-block; width: .55em; height: 1.05em; vertical-align: -.15em; background: var(--amarillo); margin-left: 2px; animation: parpadeo 1s steps(1) infinite; }
+@keyframes parpadeo { 50% { opacity: 0; } }
+
+/* aparato */
+.escena { position: relative; aspect-ratio: 1; width: min(100%, 470px); justify-self: center; }
+.rotor { position: absolute; inset: 0; animation: girar 90s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.aparato { position: absolute; left: 50%; top: 50%; width: 46%; transform: translate(-50%, -50%); filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
+.ondas { position: absolute; left: 50%; top: 50%; width: 92%; transform: translate(-50%, -50%); opacity: .0; transition: opacity .3s; }
+.escena.sonando .ondas { opacity: 1; }
+.escena.sonando .ondas path { animation: onda 1.1s ease-out infinite; }
+.ondas path:nth-child(2), .ondas path:nth-child(5) { animation-delay: .2s !important; }
+.ondas path:nth-child(3), .ondas path:nth-child(6) { animation-delay: .4s !important; }
+@keyframes onda { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ------------------------------------------------ secciones */
+section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
+.separada { border-top: 1px solid var(--linea); }
+
+/* el problema */
+.caso .envoltura { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 96px); align-items: center; }
+.comprobante {
+  position: relative; transform: rotate(-2.5deg);
+  background: var(--hueso); color: var(--papel-tinta);
+  padding: 30px 28px 34px; border-radius: 4px; max-width: 380px; justify-self: center; width: 100%;
+  box-shadow: 0 24px 50px rgba(0,0,0,.5);
+  font: 400 17px/1.55 var(--maquina);
+}
+.comprobante::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background: linear-gradient(-45deg, transparent 6px, var(--hueso) 0) 0 0 / 14px 10px repeat-x,
+              linear-gradient(45deg, transparent 6px, var(--hueso) 0) 0 0 / 14px 10px repeat-x;
+}
+.comprobante .renglon { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed #b9b19c; padding: 7px 0; }
+.comprobante .importe { font-size: 34px; margin: 6px 0 14px; letter-spacing: -.01em; }
+.sello {
+  position: absolute; right: -14px; bottom: 34px; transform: rotate(-14deg);
+  border: 3px solid #b8322a; color: #b8322a; border-radius: 6px;
+  padding: 6px 12px; font: 800 18px/1.1 var(--titulos); letter-spacing: .06em; text-transform: uppercase;
+  background: rgba(236,229,211,.75);
+  mix-blend-mode: multiply;
+}
+.caso h2 { margin: 16px 0 26px; }
+.caso .texto p + p { margin-top: 16px; }
+.caso .texto p { color: #cfccc4; max-width: 34em; }
+.remate {
+  margin-top: 30px !important; padding-left: 18px; border-left: 3px solid var(--amarillo);
+  color: var(--texto) !important; font-weight: 700; font-size: 19px;
+}
+
+/* pasos */
+.pasos .envoltura { display: grid; grid-template-columns: 340px 1fr; gap: clamp(32px, 6vw, 88px); }
+.pasos .titulo { position: sticky; top: 32px; align-self: start; }
+.pasos .titulo p { margin-top: 18px; color: var(--apagado); }
+.lista-pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+.lista-pasos li { display: grid; grid-template-columns: 84px 1fr; gap: 8px; padding: 30px 0; border-top: 1px solid var(--linea); }
+.lista-pasos li:last-child { border-bottom: 1px solid var(--linea); }
+.lista-pasos .num { font: 400 40px/1 var(--maquina); color: var(--amarillo); }
+.lista-pasos h3 { font-size: 23px; font-weight: 800; margin-bottom: 10px; }
+.lista-pasos p { color: #cfccc4; }
+.lista-pasos .nota { margin-top: 10px; font-size: 14px; color: var(--apagado); }
+
+/* panel en el celular */
+.panel .envoltura { display: grid; grid-template-columns: 1fr 360px; gap: clamp(40px, 7vw, 96px); align-items: center; }
+.panel h2 { margin: 16px 0 22px; }
+.panel .intro { color: #cfccc4; max-width: 32em; }
+.funciones { margin: 36px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+.funciones div { padding: 18px 0; border-top: 1px solid var(--linea); }
+.funciones dt { font-weight: 800; font-size: 17px; }
+.funciones dd { margin: 4px 0 0; color: var(--apagado); font-size: 15px; line-height: 1.5; }
+.celular {
+  width: 100%; max-width: 330px; justify-self: center;
+  border-radius: 42px; padding: 12px; background: #0c0c0c;
+  border: 1px solid #3a3934; box-shadow: 0 40px 70px rgba(0,0,0,.55);
+}
+.pantalla { border-radius: 32px; background: #f6f4ef; color: #1b1b1a; padding: 22px 18px 24px; font-size: 14px; overflow: hidden; }
+.pantalla .barra { display: flex; justify-content: space-between; font: 600 12px/1 var(--titulos); color: #555; margin-bottom: 18px; padding: 0 6px; }
+.pantalla h4 { margin: 0 0 4px; font: 800 19px/1.2 var(--titulos); }
+.estado { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; color: #2f6b2f; }
+.estado::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3c9a3c; }
+.tarjeta { background: #fff; border-radius: 14px; padding: 14px; margin-top: 12px; border: 1px solid #e6e2d8; }
+.tarjeta .fila { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tarjeta .gris { color: #77746c; font-size: 12.5px; }
+.volumen { height: 6px; border-radius: 3px; background: #e3dfd3; margin-top: 10px; position: relative; }
+.volumen::before { content: ""; position: absolute; inset: 0 30% 0 0; border-radius: 3px; background: #1b1b1a; }
+.volumen::after { content: ""; position: absolute; left: 70%; top: 50%; width: 18px; height: 18px; border-radius: 50%; background: var(--amarillo); border: 2px solid #1b1b1a; transform: translate(-50%, -50%); }
+.llave { width: 38px; height: 22px; border-radius: 11px; background: #d9d4c7; position: relative; flex: none; }
+.llave::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.cobro { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; padding: 8px 0; border-top: 1px solid #eeeae0; font-family: var(--codigo); font-size: 13px; }
+.cobro:first-of-type { border-top: 0; }
+.cobro .callado { color: #8a867b; }
+
+/* sí / no */
+.claro .envoltura > .cabeza { max-width: 720px; }
+.claro h2 { margin-top: 16px; }
+.tabla-claro { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; }
+.tabla-claro > div { padding: 28px clamp(20px, 3vw, 36px); }
+.tabla-claro > div + div { border-left: 1px solid var(--linea); background: rgba(0,0,0,.25); }
+.tabla-claro h3 { font: 500 13px/1 var(--codigo); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
+.tabla-claro .si h3 { color: var(--amarillo); }
+.tabla-claro .no h3 { color: var(--apagado); }
+.tabla-claro ul { list-style: none; padding: 0; margin: 0; }
+.tabla-claro li { padding: 12px 0 12px 30px; position: relative; border-top: 1px solid rgba(255,255,255,.06); }
+.tabla-claro li:first-child { border-top: 0; }
+.tabla-claro li::before { position: absolute; left: 0; top: 11px; font: 800 18px/1.3 var(--titulos); }
+.tabla-claro .si li::before { content: "✓"; color: var(--amarillo); }
+.tabla-claro .no li::before { content: "×"; color: var(--apagado); font-size: 22px; top: 8px; }
+.tabla-claro small { display: block; color: var(--apagado); font-size: 14px; margin-top: 2px; }
+
+/* seguridad */
+.seguridad .envoltura { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 96px); align-items: start; }
+.seguridad h2 { margin: 16px 0 0; }
+.seguridad .cuerpo p { color: #cfccc4; }
+.seguridad .cuerpo p + p { margin-top: 18px; }
+.seguridad .cuerpo strong { color: var(--texto); }
+
+/* ficha técnica */
+.ficha dl { margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea); }
+.ficha dl div { padding: 22px 24px 24px 0; border-bottom: 1px solid var(--linea); }
+.ficha dt { font: 500 12.5px/1 var(--codigo); letter-spacing: .12em; text-transform: uppercase; color: var(--apagado); }
+.ficha dd { margin: 10px 0 0; font-weight: 700; font-size: 19px; }
+.ficha dd small { display: block; font-weight: 500; font-size: 14px; color: var(--apagado); margin-top: 3px; }
+
+/* preguntas */
+.preguntas .envoltura { display: grid; grid-template-columns: 340px 1fr; gap: clamp(32px, 6vw, 88px); }
+.preguntas details { border-top: 1px solid var(--linea); }
+.preguntas details:last-child { border-bottom: 1px solid var(--linea); }
+.preguntas summary {
+  list-style: none; cursor: pointer; padding: 22px 44px 22px 0; position: relative;
+  font-weight: 700; font-size: 18px;
+}
+.preguntas summary::-webkit-details-marker { display: none; }
+.preguntas summary::after {
+  content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  font: 400 28px/1 var(--codigo); color: var(--amarillo); transition: transform .2s;
+}
+.preguntas details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.preguntas details p { padding: 0 0 24px; color: #cfccc4; max-width: 40em; }
+
+/* cierre */
+.cierre { text-align: left; padding-bottom: clamp(80px, 10vw, 140px); }
+.cierre .caja {
+  position: relative; overflow: hidden;
+  background: var(--amarillo); color: #141414;
+  border-radius: 22px; padding: clamp(36px, 6vw, 72px);
+  display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end;
+}
+.cierre h2 { font-size: clamp(34px, 5.4vw, 64px); max-width: 12em; }
+.cierre p { margin-top: 16px; font-size: 18px; max-width: 30em; }
+.cierre .boton-lleno { background: #141414; color: var(--amarillo); }
+.cierre .boton-lleno:hover { background: #000; }
+.cierre .emblema-fondo { position: absolute; right: -60px; top: -40px; width: 300px; opacity: .1; pointer-events: none; filter: brightness(0); }
+
+/* pie */
+.pie { border-top: 1px solid var(--linea); padding: 48px 0 56px; font-size: 14px; color: var(--apagado); }
+.pie .envoltura { display: grid; grid-template-columns: auto 1fr; gap: 24px 48px; align-items: start; }
+.pie .marca img.palabra { width: 170px; }
+.pie blockquote { margin: 0; font: 400 16px/1.5 var(--maquina); color: #8c8a83; max-width: 34em; justify-self: end; text-align: right; }
+.pie blockquote cite { display: block; font-style: normal; margin-top: 6px; font-size: 14px; }
+.pie .legal { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.05); line-height: 1.55; }
+
+/* ------------------------------------------------ celular */
+@media (max-width: 920px) {
+  .portada .envoltura, .caso .envoltura, .pasos .envoltura, .panel .envoltura,
+  .seguridad .envoltura, .preguntas .envoltura { grid-template-columns: 1fr; }
+  .escena { width: min(100%, 380px); order: -1; margin-bottom: -10px; }
+  .pasos .titulo { position: static; }
+  .ficha dl { grid-template-columns: 1fr 1fr; }
+  .cierre .caja { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .cabecera nav a.simple { display: none; }
+  .marca img.palabra { display: none; }
+  .escena { width: min(64%, 240px); margin-bottom: -18px; }
+  .demo { padding: 16px; }
+  .funciones { grid-template-columns: 1fr; }
+  .tabla-claro { grid-template-columns: 1fr; }
+  .tabla-claro > div + div { border-left: 0; border-top: 1px solid var(--linea); }
+  .lista-pasos li { grid-template-columns: 56px 1fr; }
+  .lista-pasos .num { font-size: 30px; }
+  .ficha dl { grid-template-columns: 1fr; }
+  .comprobante { transform: rotate(-1.5deg); }
+  .sello { right: 8px; }
+  .pie .envoltura { grid-template-columns: 1fr; }
+  .pie blockquote { justify-self: start; text-align: left; }
+  .acciones .boton { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotor, .cinta .cursor, .escena.sonando .ondas path { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#" aria-label="Turing Tech, inicio">
+      <img class="emblema" src="assets/emblema.png" alt="" width="40" height="36">
+      <img class="palabra" src="assets/wordmark.png" alt="Turing Tech" width="150" height="16">
+    </a>
+    <nav aria-label="Secciones">
+      <a class="simple" href="#como">Cómo se instala</a>
+      <a class="simple" href="#preguntas">Preguntas</a>
+      <a class="boton boton-lleno" href="#" data-whatsapp>Pedilo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============================================================ PORTADA -->
+  <section class="portada" style="padding-top:0">
+    <div class="fantasma" aria-hidden="true">TURING</div>
+    <div class="envoltura">
+      <div>
+        <p class="etiqueta">Avisador de pagos para el mostrador</p>
+        <h1>Cobrá tranquilo. <span>Si entró, suena.</span></h1>
+        <p class="bajada">Un parlante en tu mostrador que te dice en voz alta cada transferencia que
+          llega a tu cuenta de <strong>Mercado Pago</strong>. La confirmación sale de tu cuenta, no de
+          la pantalla de otro: no tenés que pedir el comprobante ni frenar la venta para revisar la app.</p>
+        <div class="acciones">
+          <a class="boton boton-lleno" href="#" data-whatsapp>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+            Pedilo por WhatsApp</a>
+          <a class="boton boton-linea" href="#como">Cómo se instala</a>
+        </div>
+
+        <div class="demo" aria-labelledby="demo-titulo">
+          <div class="demo-cabeza">
+            <p class="etiqueta" id="demo-titulo">Escuchalo</p>
+            <p>Es la voz real del aparato.</p>
+          </div>
+          <div class="montos" role="group" aria-label="Montos de ejemplo">
+            <button class="monto" type="button" aria-pressed="false" data-audio="assets/aviso_450.wav" data-frase="Recibiste cuatrocientos cincuenta pesos.">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>$450</button>
+            <button class="monto" type="button" aria-pressed="false" data-audio="assets/aviso_3200.wav" data-frase="Recibiste tres mil doscientos pesos.">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>$3.200</button>
+            <button class="monto" type="button" aria-pressed="false" data-audio="assets/aviso_12500.wav" data-frase="Recibiste doce mil quinientos pesos.">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>$12.500</button>
+          </div>
+          <p class="cinta" aria-live="polite"><span id="cinta-texto">Elegí un monto.</span><span class="cursor" aria-hidden="true"></span></p>
+        </div>
+      </div>
+
+      <div class="escena" id="escena" aria-hidden="true">
+        <!-- rotor: el abecedario en círculo de las piezas de la marca (la Bombe de Turing) -->
+        <svg class="rotor" viewBox="0 0 400 400">
+          <defs><path id="giro" d="M200,200 m-172,0 a172,172 0 1,1 344,0 a172,172 0 1,1 -344,0"/></defs>
+          <circle cx="200" cy="200" r="150" fill="none" stroke="#2e2d29" stroke-width="1"/>
+          <circle cx="200" cy="200" r="194" fill="none" stroke="#2a2925" stroke-width="1" stroke-dasharray="2 7"/>
+          <text font-family="Montserrat, sans-serif" font-weight="800" font-size="15" fill="#6d6a61" letter-spacing="14.6">
+            <textPath href="#giro">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</textPath>
+          </text>
+          <g fill="#2b2a26">
+            <circle cx="200" cy="40" r="9"/><circle cx="341" cy="122" r="7"/><circle cx="345" cy="290" r="11"/>
+            <circle cx="104" cy="335" r="8"/><circle cx="52" cy="140" r="10"/>
+          </g>
+          <path d="M193 18 l7 -12 l7 12 z" fill="#8a877d"/>
+        </svg>
+        <!-- ondas que salen cuando suena -->
+        <svg class="ondas" viewBox="0 0 400 200">
+          <g fill="none" stroke="#ffcc1b" stroke-width="3" stroke-linecap="round">
+            <path d="M286 70 q16 30 0 60"/><path d="M306 52 q26 48 0 96"/><path d="M326 34 q36 66 0 132"/>
+            <path d="M114 70 q-16 30 0 60"/><path d="M94 52 q-26 48 0 96"/><path d="M74 34 q-36 66 0 132"/>
+          </g>
+        </svg>
+        <!-- el aparato: proporciones reales (70 × 118 mm), rejilla hexagonal sobre el parlante -->
+        <svg class="aparato" viewBox="0 0 140 236">
+          <defs>
+            <linearGradient id="caja" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#3a3936"/><stop offset=".55" stop-color="#262624"/><stop offset="1" stop-color="#1a1a19"/>
+            </linearGradient>
+            <pattern id="hex" width="8.8" height="15.24" patternUnits="userSpaceOnUse">
+              <polygon points="4.4,1.1 7.6,2.95 7.6,6.65 4.4,8.5 1.2,6.65 1.2,2.95" fill="#0b0b0b"/>
+              <polygon points="0,8.72 3.2,10.57 3.2,14.27 0,16.12 -3.2,14.27 -3.2,10.57" fill="#0b0b0b"/>
+              <polygon points="8.8,8.72 12,10.57 12,14.27 8.8,16.12 5.6,14.27 5.6,10.57" fill="#0b0b0b"/>
+            </pattern>
+            <clipPath id="boca"><circle cx="70" cy="74" r="34"/></clipPath>
+          </defs>
+          <rect x="1" y="1" width="138" height="234" rx="16" fill="url(#caja)" stroke="#55534c" stroke-width="1.2"/>
+          <rect x="5" y="5" width="130" height="226" rx="13" fill="none" stroke="rgba(255,255,255,.05)"/>
+          <circle cx="70" cy="74" r="38" fill="#222220" stroke="#4a4842" stroke-width="1"/>
+          <g clip-path="url(#boca)"><rect x="30" y="34" width="80" height="80" fill="url(#hex)"/></g>
+          <g transform="translate(51 170) scale(.075)"><image href="assets/emblema.png" width="480" height="433" opacity=".9"/></g>
+          <rect x="38" y="214" width="64" height="2" rx="1" fill="#ffcc1b" opacity=".55"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ EL PROBLEMA -->
+  <section class="caso separada" id="caso">
+    <div class="envoltura">
+      <div class="comprobante" aria-hidden="true">
+        <div style="font-size:14px;letter-spacing:.08em">COMPROBANTE DE TRANSFERENCIA</div>
+        <div class="importe">$ 18.400,00</div>
+        <div class="renglon"><span>Para</span><span>Tu comercio</span></div>
+        <div class="renglon"><span>Fecha</span><span>Hoy, 19:42</span></div>
+        <div class="renglon"><span>Operación</span><span>N.º 7731••••</span></div>
+        <div class="renglon" style="border:0"><span>Estado</span><span>Aprobada</span></div>
+        <div class="sello">No entró</div>
+      </div>
+      <div class="texto">
+        <p class="etiqueta">Por qué importa</p>
+        <h2>El comprobante lo muestra el otro. La confirmación, que sea tuya.</h2>
+        <p>Hoy, para saber si te pagaron, dependés de lo que el cliente te muestra en su celular. Y un
+          comprobante se arma en segundos con una app: se ve igual al real. La otra opción es abrir tu
+          app en cada venta, con la cola esperando.</p>
+        <p>El avisador te da una forma propia de verificar. Consulta tu cuenta de Mercado Pago y te dice
+          el monto cuando la plata ya llegó. Si no llegó, no dice nada.</p>
+        <p class="remate">No tenés que revisar pantallas ni desconfiar de nadie. Escuchás y seguís atendiendo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CÓMO SE INSTALA -->
+  <section class="pasos separada" id="como">
+    <div class="envoltura">
+      <div class="titulo">
+        <p class="etiqueta">Cómo se instala</p>
+        <h2 style="margin-top:16px">Se arma con el celular, sin técnicos.</h2>
+        <p>Necesitás wifi de 2,4 GHz (el de casi todos los routers) y un cargador de celular.</p>
+      </div>
+      <ol class="lista-pasos">
+        <li>
+          <span class="num">01</span>
+          <div>
+            <h3>Enchufalo y pasale el wifi</h3>
+            <p>Al prenderlo por primera vez te pide que lo conectes. Desde el celular entrás a la red
+              <span class="maquina">Avisador</span>, elegís tu wifi y ponés la clave.</p>
+            <p class="nota">Si en el local no hay wifi, puede usar internet compartido desde un celular.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div>
+            <h3>Escaneá el QR y conectá tu Mercado Pago</h3>
+            <p>El QR está en el aparato. Te lleva a la página de Mercado Pago, entrás con tu cuenta y
+              aceptás. Tu clave no pasa por nosotros.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div>
+            <h3>Listo: cada pago se confirma solo</h3>
+            <p>Desde ahí, cuando te transfieren, el parlante dice el monto. Si se corta el wifi, también
+              te avisa: nunca te quedás creyendo que anda cuando no.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ PANEL -->
+  <section class="panel separada">
+    <div class="envoltura">
+      <div>
+        <p class="etiqueta">Desde tu celular</p>
+        <h2>Lo manejás desde una página, sin instalar nada.</h2>
+        <p class="intro">Abrís la página del avisador y tenés todo a mano, aunque estés fuera del local.
+          Si te queda una duda, la lista de cobros del día te muestra lo que entró, con hora y monto.</p>
+        <dl class="funciones">
+          <div><dt>Volumen</dt><dd>Lo subís o bajás y probás cómo suena ahí mismo.</dd></div>
+          <div><dt>Horarios</dt><dd>Fuera del horario no habla. Los cobros quedan anotados igual.</dd></div>
+          <div><dt>Pausa</dt><dd>Para una reunión o un rato de silencio, con un toque.</dd></div>
+          <div><dt>Repetir el último</dt><dd>¿No llegaste a escuchar? Lo vuelve a decir con la hora.</dd></div>
+          <div><dt>Cobros del día</dt><dd>La lista de lo que entró hoy, con hora y monto.</dd></div>
+          <div><dt>Cambiar de wifi</dt><dd>Si cambiás de router, lo pasás a la red nueva desde ahí.</dd></div>
+        </dl>
+      </div>
+      <div class="celular" aria-hidden="true">
+        <div class="pantalla">
+          <div class="barra"><span>9:41</span><span>●●●</span></div>
+          <h4>Kiosco La Esquina</h4>
+          <span class="estado">Conectado</span>
+          <div class="tarjeta">
+            <div class="fila"><strong>Volumen</strong><span class="gris">Probar sonido</span></div>
+            <div class="volumen"></div>
+          </div>
+          <div class="tarjeta">
+            <div class="fila"><div><strong>Horario</strong><div class="gris">8:30 a 13:00 · 16:30 a 21:00</div></div></div>
+          </div>
+          <div class="tarjeta">
+            <div class="fila"><strong>Pausa</strong><span class="llave"></span></div>
+          </div>
+          <div class="tarjeta">
+            <div class="fila" style="margin-bottom:6px"><strong>Cobros de hoy</strong><span class="gris">4</span></div>
+            <div class="cobro"><span>19:42</span><span>$ 12.500</span></div>
+            <div class="cobro"><span>18:15</span><span>$ 3.200</span></div>
+            <div class="cobro"><span>17:58</span><span>$ 450</span></div>
+            <div class="cobro callado"><span>07:50</span><span>$ 9.000 · sin aviso</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ LO QUE HACE Y LO QUE NO -->
+  <section class="claro separada">
+    <div class="envoltura">
+      <div class="cabeza">
+        <p class="etiqueta">Sin letra chica</p>
+        <h2>Lo que hace y lo que no.</h2>
+      </div>
+      <div class="tabla-claro">
+        <div class="si">
+          <h3>Hace</h3>
+          <ul>
+            <li>Dice el monto de cada transferencia que entra a tu Mercado Pago.</li>
+            <li>Avisa en voz alta si se queda sin wifi o sin conexión.</li>
+            <li>Funciona solo: no depende de que tengas el celular prendido.</li>
+            <li>Se actualiza por wifi, sin que tengas que llevarlo a ningún lado.</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>No hace</h3>
+          <ul>
+            <li>No dice quién te pagó.<small>Mercado Pago no comparte el nombre de quien transfiere.</small></li>
+            <li>No muestra ni dice tu saldo.</li>
+            <li>No mueve plata ni hace pagos.</li>
+            <li>No anuncia otras billeteras ni bancos.<small>Por ahora es solo para Mercado Pago.</small></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ SEGURIDAD -->
+  <section class="seguridad separada">
+    <div class="envoltura">
+      <div>
+        <p class="etiqueta">Tu cuenta</p>
+        <h2>Qué permiso le das y por qué.</h2>
+      </div>
+      <div class="cuerpo">
+        <p>Lo conectás con el botón oficial de Mercado Pago. <strong>Nunca nos das tu clave</strong>, y
+          podés desvincularlo cuando quieras desde la página del avisador.</p>
+        <p>Mercado Pago no tiene un permiso que sea "solo ver los cobros que entran": el que da es más
+          amplio. Te lo decimos de entrada. <strong>Nosotros solo leemos los cobros recibidos</strong>, que
+          es lo que el parlante necesita para hablar.</p>
+        <p>Cada actualización viene firmada. Si alguien intenta cargarle un programa que no es nuestro,
+          el aparato lo rechaza.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FICHA -->
+  <section class="ficha separada">
+    <div class="envoltura">
+      <p class="etiqueta">Ficha técnica</p>
+      <h2 style="margin-top:16px">Chico, para el mostrador.</h2>
+      <dl>
+        <div><dt>Medidas</dt><dd>7 × 11,8 × 6 cm<small>Va parado, mirando al cliente</small></dd></div>
+        <div><dt>Conexión</dt><dd>Wifi 2,4 GHz<small>O internet compartido desde un celular</small></dd></div>
+        <div><dt>Alimentación</dt><dd>USB-C, 5 V<small>Con un cargador de celular común</small></dd></div>
+        <div><dt>Parlante</dt><dd>40 mm, 3 W<small>En caja sellada</small></dd></div>
+        <div><dt>Voz</dt><dd>En castellano<small>Dice el monto en pesos</small></dd></div>
+        <div><dt>Compatible con</dt><dd>Mercado Pago<small>Cuentas de Argentina</small></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================ PREGUNTAS -->
+  <section class="preguntas separada" id="preguntas">
+    <div class="envoltura">
+      <div>
+        <p class="etiqueta">Preguntas</p>
+        <h2 style="margin-top:16px">Lo que nos suelen preguntar.</h2>
+      </div>
+      <div>
+        <details>
+          <summary>¿Tengo que dejar el celular prendido o cerca?</summary>
+          <p>No. El avisador tiene su propia conexión al wifi y consulta tu cuenta solo. El celular lo
+            usás para instalarlo y para cambiar algo desde la página.</p>
+        </details>
+        <details>
+          <summary>¿Me pueden engañar con un comprobante falso?</summary>
+          <p>El avisador no depende de nada que te muestre el cliente. El aviso sale de los cobros de tu
+            propia cuenta: si la plata no entró, no suena, tenga el comprobante que tenga.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda en avisar?</summary>
+          <p>Lo dice a los pocos segundos de que la plata entra a tu cuenta. Depende de lo que tarde
+            Mercado Pago en acreditarla y de tu conexión.</p>
+        </details>
+        <details>
+          <summary>¿Por qué no dice el nombre de quien pagó?</summary>
+          <p>Porque Mercado Pago no lo comparte con las aplicaciones conectadas. Lo que sí está
+            confirmado es el monto, y eso es lo que dice.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si se corta el wifi?</summary>
+          <p>Avisa en voz alta que perdió la conexión, para que lo sepas en el momento. Cuando vuelve la
+            señal, se reconecta solo.</p>
+        </details>
+        <details>
+          <summary>¿Puedo usarlo sin wifi en el local?</summary>
+          <p>Sí, compartiendo internet desde un celular. Tiene que ser en 2,4 GHz (en iPhone, activá
+            "Maximizar compatibilidad").</p>
+        </details>
+        <details>
+          <summary>¿Suena de noche o cuando estoy cerrado?</summary>
+          <p>Solo en los horarios que elijas. Lo que entra fuera de horario o en pausa no se anuncia
+            después: queda en la lista de cobros del día.</p>
+        </details>
+        <details>
+          <summary>¿Es un producto de Mercado Pago?</summary>
+          <p>No. Lo diseñamos y fabricamos en Turing Tech. Se conecta a tu cuenta con el sistema oficial
+            que Mercado Pago ofrece a aplicaciones externas.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CIERRE -->
+  <section class="cierre" style="padding-top:0">
+    <div class="envoltura">
+      <div class="caja">
+        <img class="emblema-fondo" src="assets/emblema.png" alt="" aria-hidden="true">
+        <div>
+          <h2>Cobrá tranquilo, sin pedir comprobantes.</h2>
+          <p id="contacto-texto">Escribinos por WhatsApp y te contamos precio y entrega.</p>
+        </div>
+        <a class="boton boton-lleno" href="#" data-whatsapp>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+          Pedilo por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <a class="marca" href="#" aria-label="Turing Tech, inicio">
+      <img class="emblema" src="assets/emblema.png" alt="" width="40" height="36">
+      <img class="palabra" src="assets/wordmark.png" alt="Turing Tech" width="170" height="18">
+    </a>
+    <blockquote>"Un hombre provisto de papel, lápiz y goma, y sujeto a estricta disciplina, es en efecto
+      una máquina universal."<cite>Alan Turing</cite></blockquote>
+    <p class="legal">Mercado Pago es una marca de sus respectivos titulares. Este producto no es de Mercado
+      Pago ni está asociado a esa empresa. © <span id="anio">2026</span> Turing Tech.</p>
+  </div>
+</footer>
+
+<script>
+// Número de WhatsApp (solo dígitos, con código de país, ej. "5491112345678") y mensaje precargado.
+// Mientras esté vacío, los botones de contacto avisan que falta poco y no llevan a ningún lado.
+const WHATSAPP = "";
+const MENSAJE = "Hola, quiero saber más del avisador de pagos.";
+document.querySelectorAll("[data-whatsapp]").forEach(a => {
+  if (!WHATSAPP) {
+    a.removeAttribute("href");
+    a.setAttribute("aria-disabled", "true");
+    a.style.cursor = "default";
+    a.style.opacity = ".75";
+    a.querySelectorAll("svg").forEach(x => x.remove());
+    a.textContent = "Próximamente";
+    return;
+  }
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+if (!WHATSAPP) {
+  const aviso = document.getElementById("contacto-texto");
+  if (aviso) aviso.textContent = "Muy pronto vas a poder pedirlo desde acá.";
+}
+document.getElementById("anio").textContent = new Date().getFullYear();
+
+// Demo de sonido: reproduce el audio real y lo escribe a máquina
+const escena = document.getElementById("escena");
+const cinta = document.getElementById("cinta-texto");
+const botones = document.querySelectorAll(".monto");
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let audio = null, tecleo = null;
+
+function escribir(texto, ms) {
+  clearInterval(tecleo);
+  if (quieto) { cinta.textContent = texto; return; }
+  let i = 0;
+  cinta.textContent = "";
+  const paso = Math.max(28, ms / texto.length);
+  tecleo = setInterval(() => {
+    cinta.textContent = texto.slice(0, ++i);
+    if (i >= texto.length) clearInterval(tecleo);
+  }, paso);
+}
+function parar() {
+  if (audio) { audio.pause(); audio = null; }
+  botones.forEach(b => b.setAttribute("aria-pressed", "false"));
+  escena.classList.remove("sonando");
+}
+botones.forEach(b => b.addEventListener("click", () => {
+  const yaSonaba = b.getAttribute("aria-pressed") === "true";
+  parar();
+  if (yaSonaba) return;
+  audio = new Audio(b.dataset.audio);
+  b.setAttribute("aria-pressed", "true");
+  escena.classList.add("sonando");
+  audio.addEventListener("loadedmetadata", () => escribir(b.dataset.frase, audio.duration * 900), { once: true });
+  audio.addEventListener("ended", parar, { once: true });
+  audio.play().catch(() => { escribir(b.dataset.frase, 1200); parar(); });
+}));
+</script>
+</body>
+</html>
