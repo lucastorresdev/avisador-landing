@@ -299,12 +299,17 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 .confianza .clave { margin-top: 16px; color: #cfccc4; max-width: 36em; }
 .resalta { color: var(--amarillo); font-weight: 700; }
 .aclaracion { margin-top: 36px; color: #cfccc4; max-width: 40em; }
-.permiso { width: 100%; margin-top: 18px; border-collapse: collapse; text-align: left; }
-.permiso th, .permiso td { padding: 15px 18px 15px 0; border-bottom: 1px solid var(--linea); vertical-align: top; text-align: left; }
-.permiso thead th { font: 500 13px/1.3 var(--codigo); letter-spacing: .08em; text-transform: uppercase; color: var(--apagado); }
-.permiso tbody th { font-weight: 600; width: 46%; }
-.permiso td { color: #cfccc4; }
-.permiso td strong { color: var(--amarillo); }
+.permisos-titulo { margin-top: 32px; }
+.permisos { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.permisos li { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px 20px 24px;
+  border: 1px solid var(--linea); border-radius: 14px; background: rgba(255,255,255,.025); }
+.permisos li.usa { border-color: var(--amarillo); background: rgba(255,204,27,.07); }
+.permisos h3 { font-size: 20px; margin: 0; min-height: 2.4em; }
+.permisos p { color: #cfccc4; font-size: 15.5px; line-height: 1.5; }
+.permisos .estado-permiso { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 7px 11px; border-radius: 999px;
+  font-size: 14px; font-weight: 700; line-height: 1; border: 1.5px solid #6a675e; color: var(--texto); }
+.permisos .estado-permiso svg { width: 15px; height: 15px; flex: none; }
+.permisos .usa .estado-permiso { background: var(--amarillo); border-color: var(--amarillo); color: #141414; }
 .sin-transferir {
   margin-top: 44px; color: var(--texto); text-transform: uppercase;
   font: 800 clamp(34px, 6vw, 58px)/1.02 var(--titulos); letter-spacing: -.01em; text-wrap: balance;
@@ -368,6 +373,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 
 /* ------------------------------------------------ celular */
 @media (max-width: 920px) {
+  .permisos { grid-template-columns: 1fr; }
+  .permisos h3 { min-height: 0; }
   .portada .envoltura, .caso .envoltura, .panel .envoltura,
   .preguntas .envoltura { grid-template-columns: 1fr; }
   .escena { width: min(100%, 380px); order: -1; margin-bottom: -10px; }
@@ -376,10 +383,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
   .cierre .caja { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .permiso thead { display: none; }
-  .permiso tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--linea); }
-  .permiso th, .permiso td { display: block; width: auto !important; padding: 0; border: 0; }
-  .permiso td { margin-top: 4px; }
   body { font-size: 16px; }
   .cabecera nav a.simple { display: none; }
   .marca img.palabra { display: none; }
@@ -535,16 +538,24 @@ section { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
 
       <p class="aclaracion">Pero sí vale la pena aclarar que Mercado Pago no ofrece un permiso que sirva solo para ver los cobros que
         entran. El que entrega es un poco más amplio, así que te mostramos la diferencia.</p>
-      <table class="permiso">
-        <thead>
-          <tr><th scope="col">Con ese permiso se puede</th><th scope="col">Qué hace Parlantito</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Ver los cobros que te entran</th><td><strong>Los lee para decir el monto y después los descarta. No los almacena.</strong></td></tr>
-          <tr><th scope="row">Ver los pagos que hiciste</th><td>No los usa. Si aparecen en una consulta, los descarta.</td></tr>
-          <tr><th scope="row">Devolver o cancelar cobros</th><td>Nunca. No tiene esa función.</td></tr>
-        </tbody>
-      </table>
+      <h3 class="permisos-titulo">Con ese permiso se puede hacer esto</h3>
+      <ul class="permisos" aria-label="Qué deja hacer el permiso y qué hace Parlantito">
+        <li class="usa">
+          <h3>Ver los cobros que te entran</h3>
+          <p class="estado-permiso"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Parlantito lo usa</p>
+          <p>Los lee para decir el monto y después los descarta. No los almacena.</p>
+        </li>
+        <li class="no">
+          <h3>Ver los pagos que hiciste</h3>
+          <p class="estado-permiso"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Parlantito no lo usa</p>
+          <p>Si aparecen en una consulta, los descarta.</p>
+        </li>
+        <li class="no">
+          <h3>Devolver o cancelar cobros</h3>
+          <p class="estado-permiso"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Parlantito no lo hace</p>
+          <p>Nunca. No tiene esa función.</p>
+        </li>
+      </ul>
 
       <p class="quienes">Parlantito lo diseña y fabrica Turing Tech. No es un producto de Mercado Pago.</p>
     </div>
@@ -765,7 +776,9 @@ listaForm.addEventListener("submit", async e => {
       body: JSON.stringify({ nombre: f.get("nombre"), email: f.get("email"), celular: f.get("celular"),
         _subject: "Lista de espera de Parlantito", _template: "table", _captcha: "false" })
     });
-    if (!r.ok) throw new Error(r.status);
+    // FormSubmit puede contestar 200 aunque no haya aceptado los datos: mira también "success"
+    const respuesta = await r.json().catch(() => ({}));
+    if (!r.ok || String(respuesta.success) !== "true") throw new Error(r.status);
     listaForm.dataset.hecho = "1";
     listaEstado.textContent = "Listo, ya estás anotado. Te escribimos apenas haya novedades.";
   } catch (err) {
