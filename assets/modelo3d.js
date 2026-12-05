@@ -38,8 +38,6 @@
   function frente(logo) {
     return cara(function (g) {
       var cx = ANCHO / 2, cy = ALTO - 80.5;      // centro del parlante
-      circulo(g, cx, cy, 19.4, "#4a4842");
-      circulo(g, cx, cy, 18.7, "#222220");
       var paso = 4.4, radioHex = 3.2 / Math.sqrt(3);
       for (var j = -6; j <= 6; j++) {
         for (var i = -6; i <= 6; i++) {
@@ -55,10 +53,9 @@
           g.strokeStyle = "#3b3a36"; g.lineWidth = 0.18; g.stroke();
         }
       }
-      if (logo) g.drawImage(logo, cx - 9, 85, 18, 18 * logo.height / logo.width);
-      else circulo(g, cx, 93, 8, "#ffcc1b");
-      g.fillStyle = "#c99b00";
-      g.fillRect(cx - 16, 107, 32, 1.1);
+      var altoLogo = logo ? 28 * logo.height / logo.width : 28;     // 28 mm, como la carcasa
+      if (logo) g.drawImage(logo, cx - 14, ALTO - 27.5 - altoLogo / 2, 28, altoLogo);
+      else circulo(g, cx, ALTO - 27.5, 12, "#ffcc1b");
     });
   }
 
